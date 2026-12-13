@@ -127,21 +127,21 @@ def load_vector_store():
         return json.load(f) # return the chunks
 
 #Let's start testing
-chunks = []
-
-if os.path.exists(VECTOR_STORE_FILE):
-    chunks = load_vector_store()
-    print(f"Loaded {len(chunks)} chunks from the vector store file {VECTOR_STORE_FILE}")
-else:
-    chunks = create_chunks()
-    chunks = add_embeddings(chunks)
-    save_vector_store(chunks)
-    print(f"Created and embedded {len(chunks)} chunks and saved to the vector store file {VECTOR_STORE_FILE}")
-
-#chunks = create_chunks()
-#chunks = add_embeddings(chunks)
 
 #print(f"We have embedded {len(chunks)} chunks from our knowledge base.\n")
+
+def load_chunks():
+    if os.path.exists(VECTOR_STORE_FILE):
+        chunks = load_vector_store()
+        print(f"Loaded {len(chunks)} chunks from the vector store file {VECTOR_STORE_FILE}")
+    else:
+        chunks = create_chunks()
+        chunks = add_embeddings(chunks)
+        save_vector_store(chunks)
+        print(f"Created and embedded {len(chunks)} chunks and saved to the vector store file {VECTOR_STORE_FILE}")
+    return chunks
+
+chunks = load_chunks()
 
 user_query = "What are the benefits of sick leave?"
 

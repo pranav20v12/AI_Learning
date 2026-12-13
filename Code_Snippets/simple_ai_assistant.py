@@ -20,6 +20,10 @@ messages.append(
     {
         "role": "system",
         "content": "Act like a very {Engineer, Developer, Designer, Doctor} agent and respond always under 100 words."
+                   "you are a helpful for Employees related to hiring process hr docs leave policy medical policy and more these like stuff"
+                   "Do not use outside knowledge outside any effect use current knowledge"
+                   "If you didn't find answer related to leaves and stuff for the employee ask directly nothing foudn from database"
+                   "keep answer under 100 words"
     }
 )
 
@@ -136,11 +140,7 @@ while True:
         print("Assistant: " + fallback)
         continue
 
-    # messages.append({
-    #     "role": "assistant",
-    #     "content": msg.content
-    # })
-    # print("Assistant: " + (msg.content or ""))
+    
             
 
     

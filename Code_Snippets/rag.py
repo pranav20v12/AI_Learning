@@ -100,12 +100,12 @@ def load_vector_store():
 def load_chunks():
     if os.path.exists(VECTOR_STORE_FILE):
         chunks = load_vector_store()
-        print(f"Loaded {len(chunks)} chunks from the vector store file {VECTOR_STORE_FILE}")
+       # print(f"Loaded {len(chunks)} chunks from the vector store file {VECTOR_STORE_FILE}")
     else:
         chunks = create_chunks()
         chunks = add_embeddings(chunks)
         save_vector_store(chunks)
-        print(f"Created and embedded {len(chunks)} chunks and saved to the vector store file {VECTOR_STORE_FILE}")
+        #print(f"Created and embedded {len(chunks)} chunks and saved to the vector store file {VECTOR_STORE_FILE}")
     return chunks
 
 chunks = load_chunks()
@@ -130,5 +130,5 @@ def search(query, top_k=3):
     results.sort(key=lambda x: x["score"], reverse=True)
     return results[:top_k]
 
-user_query = "What are the benefits of sick leave?"
+#user_query = "What are the benefits of sick leave?"
 

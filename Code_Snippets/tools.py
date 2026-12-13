@@ -1,5 +1,6 @@
 from datetime import datetime
 from Utilities.utilities import log
+from rag import search
 import requests
 import json
 
@@ -16,7 +17,21 @@ def get_user_city():
     return "Noida"
 
 def search_knowledge_base(query: str):
-    pass
+    results = search(query, top_k=2)
+    log(f" Knowledge base search: {query}")
+    for r in results:
+        log(f"    {r['score']:.2f} - {r['source']}  #{r['chunk_id']}")
+
+    blocks = []
+    for r in results:
+        sourceFileName = r['source']
+        chunkId = r['chunk_id']
+        chunkText = r['text']
+
+        header = f"[{sourceFileName} #{chunkId}]"
+        block = f"{header}\n{chunkText}"
+        blocks.append(block)
+    return "\n\n".join(blocks)
 
 
 def run_tool(tool_call):
