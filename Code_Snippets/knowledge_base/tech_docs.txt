@@ -1,0 +1,41 @@
+1. Build instructions
+Example project build:
+    cmake -S . -B build
+    cmake --build build -j4
+
+2. Running unit tests
+Example command:
+    ctest --test-dir build --output-on-failure
+
+3. Logging
+Use consistent log levels:
+- DEBUG: Detailed diagnostic information.
+- INFO: Normal application events.
+- WARNING: Unexpected condition that does not stop execution.
+- ERROR: Operation failed and requires attention.
+
+4. Configuration
+Prefer configuration files or documented command-line options over hard-coded paths.
+Validate required inputs at startup and provide actionable error messages.
+
+5. Troubleshooting examples
+Problem: Build cannot find a dependency.
+Checks:
+- Confirm the dependency is installed.
+- Verify CMAKE_PREFIX_PATH.
+- Check whether the correct compiler and architecture are selected.
+
+Problem: A test fails only on one machine.
+Checks:
+- Compare compiler and library versions.
+- Check environment variables and filesystem permissions.
+- Re-run the test with verbose logging.
+
+6. Code review checklist
+- Is the change scoped to one clear purpose?
+- Are error paths handled?
+- Are tests included?
+- Are names and comments understandable?
+- Are resource ownership and cleanup clear?
+
+Note: Commands and examples are generic training examples, not instructions for a production environment.

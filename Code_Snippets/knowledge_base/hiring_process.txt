@@ -1,0 +1,25 @@
+1. Purpose
+This document describes a simple hiring process for training and demonstration.
+
+2. Hiring stages
+- Application: Candidate submits a resume and contact details.
+- Initial screening: HR checks basic qualifications and experience.
+- Technical interview: The engineering team evaluates role-related skills.
+- Manager discussion: Hiring manager checks team fit and expectations.
+- HR discussion: HR discusses compensation, joining date, and policies.
+- Offer: HR sends an offer letter after approvals.
+- Onboarding: Candidate completes joining documents and induction.
+
+3. Typical timelines
+The process usually takes 2–4 weeks, depending on interviewer availability.
+
+4. Responsibilities
+- Recruiter: Coordinates interviews and communicates with candidates.
+- Interviewer: Submits feedback within two business days.
+- Hiring manager: Makes the final selection recommendation.
+- HR operations: Prepares the offer and onboarding checklist.
+
+5. Example
+For a Software Engineer role, a candidate may complete one coding round, one design round, and one manager discussion.
+
+Note: All names, timelines, and processes in this file are fictional examples.

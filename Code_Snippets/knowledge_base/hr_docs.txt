@@ -1,0 +1,21 @@
+1. Working hours
+The sample office working hours are 9:30 AM to 6:00 PM, Monday to Friday.
+Employees are expected to follow their team's agreed schedule.
+
+2. Attendance
+Employees should record attendance using the company attendance portal.
+If an attendance entry is missed, the employee should raise a correction request with their manager.
+
+3. Probation
+New employees have a sample probation period of three months.
+The manager provides feedback before confirmation.
+
+4. Employee records
+Employees should inform HR about changes to their phone number, address, emergency contact, or bank details.
+Sensitive information should be shared only through approved HR systems.
+
+5. HR support
+For general HR questions, contact hr-help@example.test.
+Expected response time: two business days.
+
+Note: This is fictional training content, not a real company's HR policy.

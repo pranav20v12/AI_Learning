@@ -1,0 +1,28 @@
+1. Purpose
+An RCA identifies why an incident occurred and defines actions that reduce the chance of recurrence.
+
+2. Suggested structure
+- Incident summary: What happened and who or what was affected?
+- Impact: Describe user, system, or delivery impact.
+- Timeline: Record important events in chronological order.
+- Detection: Explain how the issue was discovered.
+- Root cause: Identify the underlying technical or process failure.
+- Contributing factors: List conditions that made the incident more likely.
+- Corrective actions: Fix the immediate issue.
+- Preventive actions: Reduce the likelihood of recurrence.
+- Owners and due dates: Assign accountable people and target dates.
+
+3. Example incident
+Incident: A nightly report was not generated.
+Impact: The test team did not receive the report before the morning review.
+Root cause: A script expected an output directory that had been renamed.
+Contributing factor: The directory change was not included in the script's test coverage.
+Correction: Update the script to use the configured output path.
+Prevention: Add an automated test for a renamed output directory and review path changes.
+
+4. Good practices
+Use evidence such as logs, timestamps, and reproducible test cases.
+Avoid assigning blame. Focus on systems, decisions, and process improvements.
+
+5. Action tracking
+Each action should have an owner, due date, status, and completion evidence.

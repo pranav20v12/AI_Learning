@@ -1,0 +1,25 @@
+1. Overview
+The sample company provides a group medical insurance plan for eligible employees.
+
+2. Illustrative coverage
+- Employee annual coverage limit: INR 300,000.
+- Optional spouse and dependent-child coverage may be available.
+- Preventive health check-up: one per eligible employee per year.
+- Cashless treatment: available at participating network hospitals, subject to insurer terms.
+
+3. Claims
+For reimbursement claims, employees should generally submit:
+- Completed claim form.
+- Itemized bills and payment receipts.
+- Prescriptions and investigation reports, where applicable.
+- Discharge summary for hospitalization claims.
+
+4. Pre-authorization
+Planned hospitalization should be pre-authorized through the insurer or its third-party administrator.
+Emergency cases should be reported as soon as reasonably possible.
+
+5. Helpdesk
+For this fictional example, contact benefits@example.test.
+
+Important
+Coverage, exclusions, waiting periods, limits, and claim decisions depend on the actual insurance contract. This document is not medical advice and does not describe a real insurance plan.
