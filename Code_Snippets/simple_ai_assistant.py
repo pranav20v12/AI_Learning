@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 from tools import TOOLS, run_tool
 from Utilities.utilities import log
 from types import SimpleNamespace
+from memory import list_chats, load_chat, save_chat
 import os
 import json
 
@@ -13,10 +14,9 @@ client = OpenAI(
     api_key=os.getenv("API_KEY")
 )
 
-messages = []
 # Safety limit on the number of steps to prevent infinite loops (chain calling)
 MAX_STEPS = 5
-messages.append(
+SYSTEM_MESSAGE = (
     {
         "role": "system",
         "content": "Act like a very {Engineer, Developer, Designer, Doctor} agent and respond always under 100 words."
@@ -26,6 +26,9 @@ messages.append(
                    "keep answer under 100 words"
     }
 )
+
+messages = [SYSTEM_MESSAGE]
+chat_file_path = None #None means a new chat that is not saved yet
 
 def stream_chat(history):
     """
@@ -93,6 +96,30 @@ def build_tool_calls_payload(tool_calls):
         payload.append(tool_call_dict)
     return payload
 
+#Print the saved chats as the list
+def show_chats(chats):
+    chat_number = 1
+    for chat in chats:
+        title = chat["title"]
+        count = chat["count"]
+        updated = chat["updated"]
+
+        print(f"{chat_number}. {title} - {count} messages (Last updated : {updated})")
+        chat_number += 1
+
+#Before starting the chat, offer the user to resume the latest message
+existing_chats = list_chats()
+if existing_chats:
+    last_chat = existing_chats[0]
+    answer = input(f"Continue your last chat \"{last_chat['title']}\"? (y/n): ")
+
+    if answer == "y":
+        data = load_chat(last_chat["path"])
+        if data is not None:
+            messages = [SYSTEM_MESSAGE] + data["messages"]
+            chat_file_path = last_chat["path"]
+            print(f"Resumed: {last_chat['title']} ({len(data['messages'])} messages)")
+
 while True:
 
     user_input = input("\nPRANAV: ")
@@ -100,12 +127,57 @@ while True:
     if user_input.lower() in ["exit", "quit", "bye", "goodbye"]:
         print("Exiting the chat. Goodbye!")
         break
+
+    #now user can also give commands like /new , /chats, /resume , /NEW , /CHATS, /RESUME
+    command = user_input.strip().lower()
+
+    if command == "/new":
+        messages = [SYSTEM_MESSAGE]
+        chat_file_path = None
+        print("Started a new chat. The old one is still needed")
+        continue
+
+    if command == "/chats":
+        chats = list_chats()
+        if chats:
+            show_chats(chats)
+        else:
+            print("No saved chats yet.")
+        continue
+
+    if command == "/resume":
+        chats = list_chats()
+        if not chats:
+            print("No chats to resume")
+            continue
+        show_chats(chats)
+        choice = input("Enter the Chat number to resume (Press Enter to cancel): ")
+        choice = choice.strip()
+
+        if not choice:
+            continue
+
+        if not choice.isdigit() or not (1<= int(choice) <= len(chats)):
+            print("Cancelled, Invalid choice.")
+            continue
+
+        picked_chat = chats[int(choice) -1]
+        data = load_chat(picked_chat["path"])
+        if data is None:
+            print("The chat could not be loaded.")
+            continue
+        messages = [SYSTEM_MESSAGE] + data["messages"]
+        chat_file_path = picked_chat["path"]
+        print(f"Resumed: {picked_chat['title']} ({len(data['messages'])} messages)")
+        continue
+
     messages.append(
         {
             "role": "user",
             "content": user_input
         }
     )
+
 #Chained Tool Calling
     for step in range(MAX_STEPS):
         full_response, tool_calls = stream_chat(messages)
@@ -138,7 +210,14 @@ while True:
             }
         )
         print("Assistant: " + fallback)
+        chat_file_path = save_chat(chat_file_path, messages[1:]) # we didn't want to save system prompt thats why indexing from 1
         continue
+
+    messages.append({
+        "role": "assistant",
+        "content": full_response
+    })
+    chat_file_path = save_chat(chat_file_path, messages[1:])
 
     
             
