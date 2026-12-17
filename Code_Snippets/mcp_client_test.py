@@ -3,9 +3,10 @@ from pathlib import Path
 from fastmcp import Client
 
 #SERVER_FILE="mcp_servers/utilityServer.py"
-SERVER_FILE="mcp_servers/weatherServer.py"
-
-SAMPLE_INPUTS = {"get_city_weather": {"city": "Delhi"}}
+#SERVER_FILE="mcp_servers/weatherServer.py"
+#SAMPLE_INPUTS = {"get_city_weather": {"city": "Delhi"}}
+SERVER_FILE="mcp_servers/knowledgeBase/knowledgeBaseServer.py"
+SAMPLE_INPUTS = {"search_knowledge_base": {"query": "How many maximum sick leave i can take it in the organization"}} # for knowledge graph testing
 def result_to_text(result):
     parts = []
     for item in result.content:
